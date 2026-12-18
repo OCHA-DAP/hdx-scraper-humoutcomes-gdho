@@ -118,7 +118,7 @@ class Pipeline:
 
         resource = Resource(
             {
-                "name": "Codebook",
+                "name": "GDHO codebook 2025",
                 "description": " ",
                 "url": self._configuration["codebook_url"],
             }

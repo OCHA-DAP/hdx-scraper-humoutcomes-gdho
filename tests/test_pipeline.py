@@ -83,7 +83,7 @@ class TestPipeline:
                         "format": "csv",
                     },
                     {
-                        "name": "Codebook",
+                        "name": "GDHO codebook 2025",
                         "description": " ",
                         "url": "https://humanitarianoutcomes.org/GDHO_codebook_2025",
                         "format": "pdf",
