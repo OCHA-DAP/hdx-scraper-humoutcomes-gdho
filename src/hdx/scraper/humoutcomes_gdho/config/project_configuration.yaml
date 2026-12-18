@@ -1,1 +1,11 @@
 # Collector specific configuration
+codebook_url: "https://humanitarianoutcomes.org/GDHO_codebook_2025"
+
+base_url: "https://humanitarianoutcomes.org/gdho/json.html/data?api_key={api_key}&year%5B%5D={year_exp}&countries%5B%5D={iso2}"
+
+min_year: 2006
+
+tags:
+  - "operational capacity"
+  - "operational partners"
+  - "operational presence"

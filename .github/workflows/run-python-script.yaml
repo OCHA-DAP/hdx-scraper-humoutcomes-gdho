@@ -28,6 +28,7 @@ jobs:
           PREPREFIX: ${{ vars.HDX_USER_AGENT_PREPREFIX }}
           USER_AGENT: ${{ vars.USER_AGENT }}
           EXTRA_PARAMS: ${{ vars.EXTRA_PARAMS }}
+          GDHO_API_KEY: ${{ secrets.GDHO_API_KEY }}
 
         # 'uv run' executes the command inside the environment created by 'uv sync'
         run: |

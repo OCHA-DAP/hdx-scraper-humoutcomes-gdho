@@ -6,11 +6,14 @@ script then creates in HDX.
 """
 
 import logging
+from os import getenv
 from os.path import expanduser, join
 
 from hdx.api.configuration import Configuration
 from hdx.data.user import User
 from hdx.facades.infer_arguments import facade
+from hdx.location.country import Country
+from hdx.utilities.dateparse import now_utc
 from hdx.utilities.downloader import Download
 from hdx.utilities.path import (
     script_dir_plus_file,
@@ -23,9 +26,13 @@ from hdx.scraper.humoutcomes_gdho.pipeline import Pipeline
 
 logger = logging.getLogger(__name__)
 
-_LOOKUP = "hdx-scraper-humoutcomes_gdho"
+_LOOKUP = "hdx-scraper-humoutcomes-gdho"
 _SAVED_DATA_DIR = "saved_data"  # Keep in repo to avoid deletion in /tmp
-_UPDATED_BY_SCRIPT = "HDX Scraper: Humoutcomes_gdho"
+_UPDATED_BY_SCRIPT = "HDX Scraper: HumOutcomesGDHO"
+
+GDHO_API_KEY = getenv("GDHO_API_KEY")
+if not GDHO_API_KEY:
+    logger.error("GDHO_API_KEY is missing.")
 
 
 def main(
@@ -43,7 +50,7 @@ def main(
     """
     logger.info(f"##### {_LOOKUP} version {__version__} ####")
     configuration = Configuration.read()
-    User.check_current_user_write_access("")
+    User.check_current_user_write_access("awsd")
 
     with wheretostart_tempdir_batch(folder=_LOOKUP) as info:
         tempdir = info["folder"]
@@ -56,29 +63,36 @@ def main(
                 save=save,
                 use_saved=use_saved,
             )
-            pipeline = Pipeline(configuration, retriever, tempdir)
-            #
-            # Steps to generate dataset
-            #
-            dataset = pipeline.generate_dataset()
-            if dataset:
-                dataset.update_from_yaml(
-                    script_dir_plus_file(
-                        join("config", "hdx_dataset_static.yaml"), main
+            today = now_utc()
+            current_year = today.year
+            country_dict = Country.countriesdata()["countries"]
+            countries = [
+                country_info["ISO 3166-1 Alpha 2-Codes"]
+                for _, country_info in country_dict.items()
+            ]
+
+            pipeline = Pipeline(configuration, retriever, tempdir, GDHO_API_KEY)
+            countries_to_upload = pipeline.get_data(countries, current_year)
+
+            for country in countries_to_upload:
+                dataset = pipeline.generate_dataset(country, today)
+                if dataset:
+                    dataset.update_from_yaml(
+                        script_dir_plus_file(
+                            join("config", "hdx_dataset_static.yaml"), main
+                        )
                     )
-                )
-                dataset.create_in_hdx(
-                    remove_additional_resources=True,
-                    match_resource_order=False,
-                    updated_by_script=_UPDATED_BY_SCRIPT,
-                    batch=info["batch"],
-                )
+                    dataset.create_in_hdx(
+                        remove_additional_resources=True,
+                        match_resource_order=False,
+                        updated_by_script=_UPDATED_BY_SCRIPT,
+                        batch=info["batch"],
+                    )
 
 
 if __name__ == "__main__":
     facade(
         main,
-        #        hdx_site="dev",
         user_agent_config_yaml=join(expanduser("~"), ".useragents.yaml"),
         user_agent_lookup=_LOOKUP,
         project_config_yaml=script_dir_plus_file(

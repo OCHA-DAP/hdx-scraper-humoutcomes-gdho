@@ -1,10 +1,18 @@
-license_id: cc-by
+license_id: hdx-other
+license_other: Humanitarian Outcomes provides this data for non-commercial use by aid practitioners, policymakers, and researchers.
 methodology: Other
-caveats:
-dataset_source:
+methodology_other: Read more in the [codebook](https://humanitarianoutcomes.org/sites/default/files/2025-04/GDHO%20Public%20Codebook%202025.pdf).
+caveats: Because not all organisations make their operational data available, missing data are imputed using the GDHO’s imputation algorithm to extrapolate values. Read more in the [codebook](https://humanitarianoutcomes.org/sites/default/files/2025-04/GDHO%20Public%20Codebook%202025.pdf).
+dataset_source: GDHO
 package_creator: HDX Data Systems Team
 private: False
-maintainer:
-owner_org:
-data_update_frequency:
-notes:
+maintainer: 04ab278e-6e97-4458-bae2-338f7fd8bace
+owner_org: awsd
+data_update_frequency: 365
+subnational: "0"
+notes: |
+  Humanitarian Outcomes’ Global Database of Humanitarian Organisations (GDHO) is a compendium of organisations that provide aid in humanitarian crises.
+
+  The purpose of the GDHO is to compile basic information on humanitarian providers and the global deployment of their resources in order to measure and map the size, reach, and distribution of humanitarian presence and coverage.
+
+  The organisations include UN humanitarian agencies, the International Movement of the Red Cross and Red Crescent, and national and international non-governmental organisations (NGOs), and religious federations that work in emergencies. To maintain and update the database, Humanitarian Outcomes researchers gather this information from publicly available sources and directly from the organisations through information requests.
