@@ -8,7 +8,7 @@ package_creator: HDX Data Systems Team
 private: False
 maintainer: 04ab278e-6e97-4458-bae2-338f7fd8bace
 owner_org: awsd
-data_update_frequency: 30
+data_update_frequency: 365
 subnational: "0"
 notes: |
   Humanitarian Outcomes’ Global Database of Humanitarian Organisations (GDHO) is a compendium of organisations that provide aid in humanitarian crises.

@@ -6,6 +6,7 @@ script then creates in HDX.
 """
 
 import logging
+from os import getenv
 from os.path import expanduser, join
 
 from hdx.api.configuration import Configuration
@@ -28,6 +29,10 @@ logger = logging.getLogger(__name__)
 _LOOKUP = "hdx-scraper-humoutcomes-gdho"
 _SAVED_DATA_DIR = "saved_data"  # Keep in repo to avoid deletion in /tmp
 _UPDATED_BY_SCRIPT = "HDX Scraper: HumOutcomesGDHO"
+
+GDHO_API_KEY = getenv("GDHO_API_KEY")
+if not GDHO_API_KEY:
+    logger.error("GDHO_API_KEY is missing.")
 
 
 def main(
@@ -66,10 +71,10 @@ def main(
                 for _, country_info in country_dict.items()
             ]
 
-            pipeline = Pipeline(configuration, retriever, tempdir)
-            pipeline.get_data(countries, current_year)
+            pipeline = Pipeline(configuration, retriever, tempdir, GDHO_API_KEY)
+            countries_to_upload = pipeline.get_data(countries, current_year)
 
-            for country in countries:
+            for country in countries_to_upload:
                 dataset = pipeline.generate_dataset(country, today)
                 if dataset:
                     dataset.update_from_yaml(
